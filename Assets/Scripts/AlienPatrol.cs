@@ -42,6 +42,8 @@ public class AlienPatrol : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Player"))
         {
+
+            AudioManager.Instance.PlayDamage();
             // Damage player
             PlayerHealth playerHealth = collision.gameObject.GetComponent<PlayerHealth>();
             if (playerHealth != null)

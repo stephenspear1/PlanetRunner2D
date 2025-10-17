@@ -2,13 +2,16 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-
     public Transform target;
     public Vector3 offset;
 
-    // Update is called once per frame
     private void FixedUpdate()
     {
-        transform.position = target.position + offset;
+        // Follow target only on the X axis
+        transform.position = new Vector3(
+            target.position.x + offset.x,   // follow X
+            transform.position.y,           // keep current Y
+            offset.z                        // maintain depth (usually -10)
+        );
     }
 }

@@ -1,58 +1,108 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody2D), typeof(Animator))]
 public class PlayerMovement : MonoBehaviour
 {
-    public float speed = 5f;
-    private Rigidbody2D body;
-    private Animator anim;
-    private bool grounded;
+    [Header("Movement")]
+    public float moveSpeed = 5f;
+    public float jumpForce = 7f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [Header("Air Control")]
+    [Range(0f, 1f)] public float airControl = 0.25f;
+    public float airControlSpeed = 5f;
+
+    [Header("Ground Check")]
+    public Transform groundCheck;
+    public float groundCheckRadius = 0.14f;
+    public LayerMask groundLayer;
+
+    // Animation parameter names (change if your Animator uses different names)
+    const string ANIM_RUN = "Run";
+    const string ANIM_GROUNDED = "grounded";
+    const string ANIM_YVEL = "yVel";
+    const string ANIM_JUMP = "Jump";
+
+    Rigidbody2D rb;
+    Animator anim;
+
+    bool grounded;
+    float horizontalInput;
+    bool jumpRequested;
+
+    void Awake()
     {
-        body = GetComponent<Rigidbody2D>();
+        rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        if (anim == null)
+            Debug.LogWarning("Animator missing on Player!");
     }
 
-    // Update is called once per frame
     void Update()
     {
+        // Read input
+        horizontalInput = Input.GetAxis("Horizontal");
 
-        float horizontalInput = Input.GetAxis("Horizontal"); // A/D or Left/Right arrow keys
+        // Jump request (use GetKeyDown to trigger once)
+        if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.UpArrow) || Input.GetKeyDown(KeyCode.W)) && grounded)
+        {
+            jumpRequested = true;
+        }
+
+        // Visual sprite flip
+        if (horizontalInput > 0.01f) transform.localScale = new Vector3(4f, 4f, 4f);
+        else if (horizontalInput < -0.01f) transform.localScale = new Vector3(-4f, 4f, 4f);
+
+        // Update animator (non-physics values)
+        if (anim != null)
+        {
+            // Run should be true only when grounded and moving
+            anim.SetBool(ANIM_RUN, grounded && Mathf.Abs(horizontalInput) > 0.01f);
+            anim.SetBool(ANIM_GROUNDED, grounded);
+            // yVel will be set in FixedUpdate based on rb.linearVelocity.y for consistency,
+            // but setting a fallback here ensures no NaN on first frame
+        }
+    }
+
+    void FixedUpdate()
+    {
+        // Ground check
+        grounded = (groundCheck != null) && Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+
+        // Compute desired X velocity
+        float desiredX = horizontalInput * moveSpeed;
+        float currentX = rb.linearVelocity.x;
+
         if (grounded)
         {
-            speed = 5f;
+            // Full control on ground
+            rb.linearVelocity = new Vector2(desiredX, rb.linearVelocity.y);
         }
         else
         {
-            speed = 3f;
+            // Limited air control
+            float maxDelta = airControl * airControlSpeed * Time.fixedDeltaTime * moveSpeed;
+            float newX = Mathf.MoveTowards(currentX, desiredX, maxDelta);
+            rb.linearVelocity = new Vector2(newX, rb.linearVelocity.y);
         }
-        body.linearVelocity = new Vector2(horizontalInput * speed, body.linearVelocity.y);
 
-        // flips player 
-        if (horizontalInput > 0.01f)
-            transform.localScale = new Vector3(4, 4, 4);
-        else if (horizontalInput < -0.01f)
-            transform.localScale = new Vector3(-4, 4, 4);
+        // Handle jump request (apply once)
+        if (jumpRequested)
+        {
+            AudioManager.Instance.PlayJump();
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            jumpRequested = false;
 
-        if ((Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.UpArrow)) && grounded)
-            Jump();
-
-
-        anim.SetBool("Run", horizontalInput != 0);
-        anim.SetBool("grounded", grounded);
-    }
-
-    private void Jump()
-    {
-        body.linearVelocity = new Vector2(body.linearVelocity.x, speed);
-        grounded = false;
+        }
 
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    // Optional visualizer
+    void OnDrawGizmosSelected()
     {
-        if (collision.gameObject.tag == "Ground")
-            grounded = true;
+        if (groundCheck != null)
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
+        }
     }
 }

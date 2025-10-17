@@ -5,14 +5,17 @@ TagManager:
   serializedVersion: 3
   tags:
   - Ground
+  - Enemy
+  - Crater
+  - O2Tank
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - Gr
+  - Collectibles
   - Water
   - UI
-  - 
+  - Ground
   - 
   - 
   - 
