@@ -8,10 +8,10 @@ public class AudioManager : MonoBehaviour
 
     [Header("Sources")]
     public AudioSource musicSource;     // for background music (looped)
-    public AudioSource sfxSourcePrefab; // prefab/mobile pool for SFX
+    public AudioSource sfxSourcePrefab;
 
     [Header("Mixer")]
-    public AudioMixer audioMixer;       // (optional) assign an AudioMixer
+    public AudioMixer audioMixer;
 
     // preload clips in inspector (or load from Resources)
     public AudioClip jumpClip;
@@ -23,6 +23,7 @@ public class AudioManager : MonoBehaviour
 
     private List<AudioSource> sfxPool = new List<AudioSource>();
     private int poolSize = 8;
+
 
     void Awake()
     {

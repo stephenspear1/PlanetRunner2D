@@ -12,7 +12,6 @@ public class AsteroidBehavior : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        // optional: ensure it won't rotate on impact
         rb.freezeRotation = true;
 
         // set an initial downward velocity

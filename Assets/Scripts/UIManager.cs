@@ -17,6 +17,8 @@ public class UIManager : MonoBehaviour
     public GameObject pause;
     private bool waitingForRestart = false;
 
+    private ScoreDisplay sd;
+
 
     [Header("Level Complete")]
     public Text levelCompleteCountdownText;
@@ -31,7 +33,7 @@ public class UIManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);   // keeps UIManager when scenes change (optional)
+            DontDestroyOnLoad(gameObject);
         }
         else
         {
@@ -69,6 +71,7 @@ void OnDisable()
 
         // find the LevelTimer that's in the newly loaded scene
         LevelTimer lt = FindFirstObjectByType<LevelTimer>();
+        sd = FindFirstObjectByType<ScoreDisplay>();
         if (lt != null)
         {
             lt.ResetTimer();
@@ -82,6 +85,11 @@ void OnDisable()
     {
         Time.timeScale = 1f;
         HideAllInGamePanels();
+        if (sd != null)
+        {
+            sd.ResetScore();
+        }
+       
 
         // set flag so OnSceneLoaded knows what to do
         waitingForRestart = true;
@@ -152,7 +160,6 @@ void OnDisable()
         SceneManager.LoadScene(firstSceneName);
     }
 
-    // --- Pause
     public void TogglePause()
     {
         if (pausePanel == null) return;
@@ -171,14 +178,18 @@ void OnDisable()
         pause.SetActive(true);
     }
 
-    // --- Level Complete
     public void ShowLevelComplete()
     {
+        if (sd != null)
+        {
+            sd.ResetScore();
+        }
         if (levelCompletePanel == null) return;
         levelCompletePanel.SetActive(true);
         if (autoAdvanceRoutine != null) StopCoroutine(autoAdvanceRoutine);
         autoAdvanceRoutine = StartCoroutine(AutoAdvanceRoutine());
         HideAllHudElements();
+        
     }
 
     IEnumerator AutoAdvanceRoutine()
@@ -194,7 +205,6 @@ void OnDisable()
         score.SetActive(true);
         hearts.SetActive(true);
         pause.SetActive(true);
-        // By default go to next scene index
         int nextIndex = SceneManager.GetActiveScene().buildIndex + 1;
         if (nextIndex < SceneManager.sceneCountInBuildSettings)
             SceneManager.LoadScene(nextIndex);
@@ -207,7 +217,6 @@ void OnDisable()
         if (autoAdvanceRoutine != null) StopCoroutine(autoAdvanceRoutine);
     }
 
-    // --- Game Over
     public void ShowGameOver()
     {
         if (gameOverPanel) gameOverPanel.SetActive(true);
@@ -216,7 +225,6 @@ void OnDisable()
         
     }
 
-    // --- Win
     public void ShowWin()
     {
         if (winPanel) winPanel.SetActive(true);
@@ -224,7 +232,7 @@ void OnDisable()
 
     }
 
-    // Generic controls for buttons
+
     public void LoadSceneByName(string name) => SceneManager.LoadScene(name);
     public void LoadSceneByIndex(int idx) => SceneManager.LoadScene(idx);
     public void QuitGame()

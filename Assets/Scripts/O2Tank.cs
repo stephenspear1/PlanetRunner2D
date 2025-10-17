@@ -18,7 +18,6 @@ public class O2Tank : MonoBehaviour
             scoreDisplay.AddScore(scoreValue);   // +100 points per tank
         }
 
-        // Add to score if the player has a ScoreComponent
         ScoreComponent score = other.GetComponent<ScoreComponent>();
         if (score != null)
         {

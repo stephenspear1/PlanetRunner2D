@@ -85,7 +85,6 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(newX, rb.linearVelocity.y);
         }
 
-        // Handle jump request (apply once)
         if (jumpRequested)
         {
             AudioManager.Instance.PlayJump();
@@ -96,13 +95,4 @@ public class PlayerMovement : MonoBehaviour
 
     }
 
-    // Optional visualizer
-    void OnDrawGizmosSelected()
-    {
-        if (groundCheck != null)
-        {
-            Gizmos.color = Color.yellow;
-            Gizmos.DrawWireSphere(groundCheck.position, groundCheckRadius);
-        }
-    }
 }

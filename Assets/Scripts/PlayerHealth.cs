@@ -21,7 +21,6 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = Mathf.Max(0, currentHealth);
         if (healthBar != null)
             healthBar.SetHealth(currentHealth);
-        // If player dies, restart level (or go to Game Over screen later)
         if (currentHealth <= 0)
         {
             UIManager.Instance.ShowGameOver();

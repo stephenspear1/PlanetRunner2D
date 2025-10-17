@@ -8,16 +8,13 @@ public class Crater : MonoBehaviour
     {
         if (!other.CompareTag("Player")) return;
 
-        // Try to damage the player enough to kill them using existing PlayerHealth
         PlayerHealth ph = other.GetComponent<PlayerHealth>();
         if (ph != null)
         {
-            // Use maxHealth so TakeDamage triggers death logic
             ph.TakeDamage(ph.maxHealth);
         }
         else
         {
-            // Fallback: reload scene immediately if no PlayerHealth component
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 

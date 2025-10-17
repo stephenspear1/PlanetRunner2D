@@ -17,8 +17,6 @@ public class Rocket : MonoBehaviour
     void Start()
     {
         sr = GetComponent<SpriteRenderer>();
-
-        // Ensure the collider is a trigger and Rigidbody2D exists
         Collider2D col = GetComponent<Collider2D>();
         if (col != null) col.isTrigger = true;
     }
@@ -65,8 +63,6 @@ public class Rocket : MonoBehaviour
         {
             UIManager.Instance.ShowLevelComplete();
         }
-        // Load the next scene
-        
-        //SceneManager.LoadScene(nextSceneName);
+    
     }
 }

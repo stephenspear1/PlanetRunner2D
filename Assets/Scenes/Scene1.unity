@@ -798,8 +798,8 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
+  m_Volume: 0.51
+  m_Pitch: 0.95
   Loop: 0
   Mute: 0
   Spatialize: 0
@@ -2405,11 +2405,11 @@ MonoBehaviour:
   sfxSourcePrefab: {fileID: 1556500699}
   audioMixer: {fileID: 0}
   jumpClip: {fileID: 8300000, guid: 875c08e086d3c44fbafea5d16b28a036, type: 3}
-  enemyDefeatClip: {fileID: 0}
-  asteroidClip: {fileID: 8300000, guid: 08d1b7141c895422d8de07d12a9ef8de, type: 3}
-  pickupClip: {fileID: 0}
-  damageClip: {fileID: 0}
-  musicClip: {fileID: 0}
+  enemyDefeatClip: {fileID: 8300000, guid: ad523f988f11748219924af7fc12c836, type: 3}
+  asteroidClip: {fileID: 8300000, guid: 5bd2e9d8708d748d48d044a01c2d6493, type: 3}
+  pickupClip: {fileID: 8300000, guid: adc2f84c518fb44ae9fa7a4edd4a25bb, type: 3}
+  damageClip: {fileID: 8300000, guid: a0e54a656c6864a84b71d06b27641df0, type: 3}
+  musicClip: {fileID: 8300000, guid: 22b2209dfb7024a5f9878c50a49f3b64, type: 3}
 --- !u!4 &1163952136
 Transform:
   m_ObjectHideFlags: 0
@@ -2844,7 +2844,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.506
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -4165,6 +4165,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2176261859712772401, guid: 844d8f77b353843e6b921976af2c02b8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3186035664464028318, guid: 844d8f77b353843e6b921976af2c02b8, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -4172,6 +4176,10 @@ PrefabInstance:
     - target: {fileID: 3465146635317641951, guid: 844d8f77b353843e6b921976af2c02b8, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3676577655680782018, guid: 844d8f77b353843e6b921976af2c02b8, type: 3}
+      propertyPath: m_margin.z
+      value: -98.52771
       objectReference: {fileID: 0}
     - target: {fileID: 4642205091118380341, guid: 844d8f77b353843e6b921976af2c02b8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode

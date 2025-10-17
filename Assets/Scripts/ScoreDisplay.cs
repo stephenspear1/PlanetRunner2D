@@ -5,7 +5,7 @@ public class ScoreDisplay : MonoBehaviour
 {
     public TMP_Text scoreText;
     public int score = 0;
-    public bool resetEachLevel = true; // set false if you want it to carry over
+    public bool resetEachLevel = true;
 
     void Start()
     {
